@@ -33,6 +33,8 @@ Profiles: default (CI) = 200 examples; HYPOTHESIS_PROFILE=deep = 10,000
 
 from __future__ import annotations
 
+from typing import Any
+
 import numpy as np
 from hypothesis import given
 from hypothesis import strategies as st
@@ -62,7 +64,7 @@ chunks = st.integers(1, 64)
 small_ints = st.integers(1, 32)
 seeds = st.integers(0, 2**32 - 1)
 
-ERR = dict(over="ignore", invalid="ignore")
+ERR: dict[str, Any] = dict(over="ignore", invalid="ignore")
 
 
 def _scalar_escape(cr, ci, cap):

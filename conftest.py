@@ -19,10 +19,11 @@ would only add flake, never signal.
 from __future__ import annotations
 
 import os
+from typing import Any
 
 from hypothesis import HealthCheck, settings
 
-_common = dict(
+_common: dict[str, Any] = dict(
     deadline=None,
     suppress_health_check=[HealthCheck.data_too_large, HealthCheck.too_slow],
 )
